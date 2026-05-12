@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe Die do
+RSpec.describe Die do
   describe "initialization" do
     it "has a type" do
       die = Die.new(6)
