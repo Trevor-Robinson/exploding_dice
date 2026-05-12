@@ -18,4 +18,11 @@ RSpec.describe Die do
       expect { Die.new(1) }.to raise_error(ArgumentError)
     end
   end
+  describe "methods" do
+    it "can be rolled" do
+      die = Die.new(4)
+
+      expect(die.roll).to be_between(1, 4).inclusive
+    end
+  end
 end
