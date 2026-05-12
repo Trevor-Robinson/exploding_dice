@@ -1,7 +1,10 @@
 class Die
-  attr_reader :type
+  attr_reader :sides
 
-  def initialize(type)
-    @type = type
+  VALID_SIDES = [ 4, 6, 8, 10, 12, 20 ].freeze
+
+  def initialize(sides)
+    raise ArgumentError, "#{sides} is not a valid die type" unless VALID_SIDES.include?(sides)
+    @sides = sides
   end
 end

@@ -2,9 +2,20 @@ require "rails_helper"
 
 RSpec.describe Die do
   describe "initialization" do
-    it "has a type" do
+    it "has sides" do
       die = Die.new(6)
-      expect(die.type).to eq(6)
+      expect(die.sides).to eq(6)
+    end
+    it "can have sides 4, 6, 8, 10, 12, or 20" do
+      expect { Die.new(4) }.not_to raise_error
+      expect { Die.new(6) }.not_to raise_error
+      expect { Die.new(8) }.not_to raise_error
+      expect { Die.new(10) }.not_to raise_error
+      expect { Die.new(12) }.not_to raise_error
+      expect { Die.new(20) }.not_to raise_error
+    end
+    it "cannot have any other sides" do
+      expect { Die.new(1) }.to raise_error(ArgumentError)
     end
   end
 end
