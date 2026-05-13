@@ -24,5 +24,12 @@ RSpec.describe Die do
 
       expect(die.roll).to be_between(1, 4).inclusive
     end
+
+    it "can check for exploding" do
+      die = Die.new(4)
+
+      expect(die.explodes?(4)).to be true
+      expect(die.explodes?(3)).to be false
+    end
   end
 end

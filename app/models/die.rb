@@ -11,4 +11,8 @@ class Die
   def roll
     rand(1..@sides)
   end
+
+  def explodes?(result)
+    result == @sides
+  end
 end
