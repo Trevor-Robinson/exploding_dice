@@ -31,5 +31,17 @@ RSpec.describe Die do
       expect(die.explodes?(4)).to be true
       expect(die.explodes?(3)).to be false
     end
+
+    it "can explode up" do
+      die = Die.new(4)
+
+      expect(die.explode_up).to eq(6)
+    end
+
+    it "explode up returns 20 when already a d20" do
+      die = Die.new(20)
+
+      expect(die.explode_up).to eq(20)
+    end
   end
 end

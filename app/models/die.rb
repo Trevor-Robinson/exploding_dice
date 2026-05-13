@@ -15,4 +15,8 @@ class Die
   def explodes?(result)
     result == @sides
   end
+
+  def explode_up
+    VALID_SIDES.fetch((VALID_SIDES.index(@sides)+1), VALID_SIDES.last)
+  end
 end
